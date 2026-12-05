@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "paper": "Credential-Free Self-Healing Bind Mounts for Concurrent Monorepo Sandboxes",
+  "capacity": {
+    "helpers": 105,
+    "helpers_match_paper": true,
+    "private_tb": 250.0,
+    "private_tb_match_paper": true,
+    "time_ratio": 10.0,
+    "time_ratio_is_10": true,
+    "warm_is_under_five_seconds": true,
+    "warm_is_faster_than_cold_bound": true,
+    "concurrency_rose": true,
+    "helper_cpu_each": 0.05,
+    "helper_cpu_total": 5.25,
+    "helpers_inside_pod_limit": true,
+    "one_clone_tb_per_node": 2.5
+  },
+  "table_i": [
+    {
+      "event": "Helper exits",
+      "paper": "Present",
+      "executed": "Present",
+      "matches": true
+    },
+    {
+      "event": "Instance restarts",
+      "paper": "Present",
+      "executed": "Present",
+      "matches": true
+    },
+    {
+      "event": "Stop, then start",
+      "paper": "Present",
+      "executed": "Present",
+      "matches": true
+    },
+    {
+      "event": "Node drained",
+      "paper": "Present",
+      "executed": "Present",
+      "matches": true
+    },
+    {
+      "event": "Node lost",
+      "paper": "Present",
+      "executed": "Present",
+      "matches": true
+    },
+    {
+      "event": "Instance deleted",
+      "paper": "Removed",
+      "executed": "Removed",
+      "matches": true
+    }
+  ],
+  "table_ii": [
+    {
+      "measure": "First sandbox",
+      "private_copy": "about 10 min",
+      "this_fabric": "under 1 min"
+    },
+    {
+      "measure": "Next sandbox, clone local",
+      "private_copy": "one checkout only",
+      "this_fabric": "under 5 s"
+    },
+    {
+      "measure": "Sandboxes per instance",
+      "private_copy": "1",
+      "this_fabric": "15"
+    },
+    {
+      "measure": "After a Table I event",
+      "private_copy": "check out again",
+      "this_fabric": "no developer step"
+    },
+    {
+      "measure": "Edits if the clone is new",
+      "private_copy": "on the private copy",
+      "this_fabric": "kept on upper layer"
+    },
+    {
+      "measure": "Helper CPU",
+      "private_copy": "none",
+      "this_fabric": "about 0.05 each"
+    }
+  ],
+  "nodes": {
+    "clone_on_new_node": true,
+    "distinct_node_ids": true,
+    "waits_for_scheduler": true
+  },
+  "score": {
+    "probability": 1.0,
+    "below_four": true,
+    "prepares_at_one_half": true,
+    "prepare_does_not_create_intent": true,
+    "below_one_half": true,
+    "skips_when_present": true,
+    "at_most_one_prepared_clone": true,
+    "deletes_unused": true,
+    "sessions_are_separate": true
+  },
+  "sentinel": {
+    "rejection_is_allowed": true,
+    "write_removes_helper": true,
+    "bind_removes_helper": true,
+    "repair_rebuilds": true
+  },
+  "independent_intents": true
+}
