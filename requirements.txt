@@ -1,0 +1,2 @@
+# These experiments use only the Python standard library.
+# Python 3.9 or newer. No pip install is required.
